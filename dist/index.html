@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIV Subtyping Using k-mers Higher Dimensions</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+<header><h1>HIV Subtyping Using k-mers Higher Dimensions</h1><p>Score sequences against your saved subtype rules and download an Excel report.</p></header>
+<form id="evaluate">
+<section><label for="module">Evaluation module</label>
+<p id="module-help">Choose the largest k-mer length to include.</p>
+<select id="module" aria-describedby="module-help">
+<option value="8">k1–k8</option><option value="10">k1–k10</option>
+<option value="12" selected>k1–k12</option><option value="13">k1–k13</option>
+<option value="14">k1–k14</option><option value="15">k1–k15</option><option value="16">k1–k16</option>
+</select></section>
+<section><label for="rules">Development rule folder</label><p id="rules-help">Select your existing Development folder containing the saved .npz rule archives and subtype lookup. It must cover the selected range. Larger archives can take longer to read.</p><input id="rules" type="file" webkitdirectory aria-describedby="rules-help" required></section>
+<section><label for="dataset">Evaluation CSV</label><p id="csv-help">Include a sequence column and, if available, a subtype column.</p><input id="dataset" type="file" accept=".csv,text/csv" aria-describedby="csv-help" required></section>
+<div class="actions"><button id="run">Run evaluation</button><button id="cancel" type="button" hidden>Cancel</button></div>
+<p class="privacy">Your sequences and rules stay in this browser.</p>
+</form>
+<div id="progress-area" hidden><progress id="progress" aria-label="Scoring progress"></progress></div>
+<p id="status" role="status"></p>
+<section id="results" hidden>
+<div class="result-title"><h2>Results preview</h2><a id="download">Download Excel</a></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row ID</th><th scope="col">Best match</th><th scope="col">Rules passed</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>
